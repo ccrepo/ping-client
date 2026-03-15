@@ -1,0 +1,2 @@
+cd ../src
+java -cp "." com.ping.PingClient localhost 8081 10

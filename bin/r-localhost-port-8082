@@ -1,0 +1,12 @@
+cd ../src
+
+LINES="`ps -ef | grep 'kubectl port-forward svc/ping-server 8082:8081'`"
+
+if [[ "${LINES}" != "0" ]]
+then 
+  (kubectl port-forward svc/ping-server 8082:8081 2>/dev/null) &
+fi
+
+sleep 5
+
+java -cp "." com.ping.PingClient localhost 8082 1
